@@ -149,18 +149,21 @@ pub fn validate_no_unsupported_fields(
             .as_object()
             .ok_or_else(|| anyhow::anyhow!("`repetition_detection` must be an object"))?;
         for key in obj.keys() {
-            if !matches!(key.as_str(), "max_pattern_size" | "min_pattern_size" | "min_count") {
-                anyhow::bail!(
-                    "`repetition_detection` contains unknown key `{}`",
-                    key
-                );
+            if !matches!(
+                key.as_str(),
+                "max_pattern_size" | "min_pattern_size" | "min_count"
+            ) {
+                anyhow::bail!("`repetition_detection` contains unknown key `{}`", key);
             }
         }
         for key in ["max_pattern_size", "min_pattern_size", "min_count"] {
             if let Some(v) = obj.get(key)
                 && !v.is_u64()
             {
-                anyhow::bail!("`repetition_detection.{}` must be a non-negative integer", key);
+                anyhow::bail!(
+                    "`repetition_detection.{}` must be a non-negative integer",
+                    key
+                );
             }
         }
     }

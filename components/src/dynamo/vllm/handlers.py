@@ -752,9 +752,7 @@ def build_sampling_params(
             sampling_params._bad_words_token_ids = value
             continue
         if key == "repetition_detection" and isinstance(value, dict):
-            sampling_params.repetition_detection = RepetitionDetectionParams(
-                **value
-            )
+            sampling_params.repetition_detection = RepetitionDetectionParams(**value)
             continue
         if value is not None and hasattr(sampling_params, key):
             setattr(sampling_params, key, value)

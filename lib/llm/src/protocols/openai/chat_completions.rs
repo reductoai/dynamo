@@ -686,7 +686,9 @@ mod tests {
 
         assert_eq!(
             request.unsupported_fields.get("repetition_detection"),
-            Some(&serde_json::json!({"max_pattern_size": 100, "min_pattern_size": 2, "min_count": 10}))
+            Some(
+                &serde_json::json!({"max_pattern_size": 100, "min_pattern_size": 2, "min_count": 10})
+            )
         );
         assert!(ValidateRequest::validate(&request).is_ok());
     }
@@ -719,8 +721,8 @@ mod tests {
         let request: NvCreateChatCompletionRequest =
             serde_json::from_value(request_json).expect("Failed to deserialize request");
 
-        let err = ValidateRequest::validate(&request)
-            .expect_err("repetition_detection unknown key");
+        let err =
+            ValidateRequest::validate(&request).expect_err("repetition_detection unknown key");
         assert!(err.to_string().contains("unknown key"));
     }
 
